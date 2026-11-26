@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Lovely Page ♡</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: #ffe5f0;
+    color: #75445b;
+    min-height: 100vh;
+}
+
+header {
+    text-align: center;
+    padding: 45px 20px 25px;
+}
+
+header h1 {
+    color: #d85c96;
+    font-size: 38px;
+}
+
+header p {
+    margin-top: 12px;
+    color: #a76a86;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 15px;
+}
+
+nav button {
+    background: white;
+    color: #d85c96;
+    border: 2px solid #f5b5d0;
+    border-radius: 25px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+nav button:hover {
+    background: #d85c96;
+    color: white;
+    transform: translateY(-4px);
+}
+
+main {
+    max-width: 750px;
+    margin: 25px auto;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 25px;
+    padding: 30px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 15px #e9a8c5;
+    display: none;
+    animation: fade 0.4s;
+}
+
+.card.active {
+    display: block;
+}
+
+.card h2 {
+    color: #d85c96;
+    margin-bottom: 20px;
+}
+
+.card p {
+    line-height: 2;
+    font-size: 16px;
+}
+
+.emoji {
+    font-size: 45px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.highlight {
+    color: #e36b9f;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #b77b97;
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>♡ My Lovely Page ♡</h1>
+    <p>Welcome to my little pink world! 🎀</p>
+</header>
+
+<nav>
+    <button onclick="showPage('about')">👩🏻 About Me</button>
+    <button onclick="showPage('dream')">🚀 My Dream</button>
+    <button onclick="showPage('like')">🍦 Favorites</button>
+    <button onclick="showPage('people')">💕 My People</button>
+</nav>
+
+<main>
+
+    <section id="about" class="card active">
+        <div class="emoji">🎀</div>
+        <h2>About Me</h2>
+        <p>
+            안녕! 나는 <span class="highlight">18살 여학생</span>이야!<br>
+            미림마이스터고에 다니고 있어.<br>
+            현재 프로그래밍 언어를 배우고 있고<br>
+            주로 <span class="highlight">Java</span>를 공부하고 있어! ☕<br><br>
+            새로운 것을 배우고 만드는 걸 좋아하는 나!
+        </p>
+    </section>
+
+    <section id="dream" class="card">
+        <div class="emoji">🤖</div>
+        <h2>My Dream</h2>
+        <p>
+            나의 꿈은 바로...!<br><br>
+            <span class="highlight">AI Engineer</span> 💻<br><br>
+            인공지능 기술을 개발하고<br>
+            사람들에게 도움이 되는 AI를 만드는<br>
+            멋진 엔지니어가 되고 싶어!<br><br>
+            My future is shining! ✨
+        </p>
+    </section>
+
+    <section id="like" class="card">
+        <div class="emoji">🍦</div>
+        <h2>My Favorites</h2>
+        <p>
+            내가 좋아하는 음식은?<br><br>
+            🍦 아이스크림<br>
+            🌶️ 엽기떡볶이<br><br>
+            달콤한 아이스크림과 매콤한 떡볶이의 조합은<br>
+            정말 최고야!! 💗
+        </p>
+    </section>
+
+    <section id="people" class="card">
+        <div class="emoji">👨‍👩‍👧‍👧</div>
+        <h2>My Lovely People</h2>
+        <p>
+            👨‍👩‍👧‍👧 <b>가족</b><br>
+            부모님과 3살 터울 여동생<br><br>
+
+            🐶 <b>우리 집 강아지</b><br>
+            귀여운 말티푸 리부!<br><br>
+
+            💗 <b>남자친구</b><br>
+            내가 정말 좋아하는 원균이!<br><br>
+
+            🌷 <b>친구</b><br>
+            소중하고 엄청 좋아하는 예나!<br><br>
+
+            ✝️ <b>나의 신앙</b><br>
+            기독교 신자로 살아가고 있어.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    Made with ♡ by Me 🎀<br>
+    Thank you for visiting!
+</footer>
+
+<script>
+function showPage(pageId) {
+
+    // 모든 페이지 숨기기
+    const pages = document.querySelectorAll('.card');
+
+    pages.forEach(function(page) {
+        page.classList.remove('active');
+    });
+
+    // 선택한 페이지 보여주기
+    document.getElementById(pageId)
+        .classList.add('active');
+}
+</script>
+
+</body>
+</html>
